@@ -26,3 +26,12 @@ Status: preparation only. Do not flash/install until device inspection is done.
 ## Build
 GitHub Actions workflow `build-module` packages `module/` into a Magisk zip artifact.
 Local: `bash tools/build-module.sh`
+
+## Device inspection 2026-12-09
+- Build: `BP2A.250605.031.A3.F731BXXS6FZC5-XROM-V3.2`, Android 16, One UI 8.0 (`80000`).
+- Model spoofed as SM-F731B (Flip5); vendor/odm model SM-F711B (Flip3), device `b2q`.
+- Missing packages: `com.sec.android.desktopmode.uiservice`, `com.sec.android.app.desktoplauncher`, `com.samsung.desktopsystemui`, `com.samsung.android.knox.containerdesktop`, `com.sec.android.inputmethod`.
+- Present: One UI Home `com.sec.android.app.launcher` 17.0.07.13, SystemUI 16.
+- `floating_feature.xml` has no dex lines.
+- Settings already: `force_desktop_mode_on_external_displays=1`, `enable_freeform_support=1`.
+- Conclusion: flag-only route will not work; donor DeX components from One UI 8 DeX device are required, or build a custom dexbar/taskbar app on top of Android desktop mode.
