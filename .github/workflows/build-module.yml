@@ -1,0 +1,23 @@
+name: build-module
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'module/**'
+      - 'tools/**'
+      - '.github/workflows/build-module.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shellcheck scripts
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck zip
+          shellcheck tools/*.sh module/customize.sh || true
+      - name: Build Magisk module zip
+        run: bash tools/build-module.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zflip3-dex-port-module
+          path: dist/*.zip
