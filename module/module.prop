@@ -1,6 +1,6 @@
 id=zflip3-dex-port
 name=Z Flip3 DeX Port
-version=v0.1-prep
-versionCode=1
+version=v0.2-uiservice
+versionCode=2
 author=qiiin
-description=Preparation module for Samsung DeX layer on Z Flip3 X-ROM One UI 8. Do not install before device inspection.
+description=DeX UI service donor (One UI 8) + floating feature desktop windowing for Z Flip3 X-ROM. SystemUI taskbar path still needs ROM-level patch. Test carefully, keep TWRP backup.

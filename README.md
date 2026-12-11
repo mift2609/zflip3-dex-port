@@ -35,3 +35,9 @@ Local: `bash tools/build-module.sh`
 - `floating_feature.xml` has no dex lines.
 - Settings already: `force_desktop_mode_on_external_displays=1`, `enable_freeform_support=1`.
 - Conclusion: flag-only route will not work; donor DeX components from One UI 8 DeX device are required, or build a custom dexbar/taskbar app on top of Android desktop mode.
+
+## Update 2026-12-11 (VPS analysis + module v0.2)
+- Root cause found: flip-qssi SystemUI has NAVBAR_DESKTOP stripped by R8; UN1CA target b5q already carries `patches/dex` smali restoring DeX taskbar paths, target b2q does not yet. See `docs/ANALISIS-DEX.md`.
+- Classic donor APKs (desktoplauncher/dexsystemui, Android 14) are the wrong generation for One UI 8 and were dropped.
+- Module v0.2: modern `desktopmode.uiservice` 5.0.15 as priv-app + privapp-permissions + install-time floating_feature patch (`SUPPORT_DESKTOP_WINDOWING=TRUE`) + desktop-mode settings. Donor APK is never committed; place it at `module/system/priv-app/DesktopModeUiService/DesktopModeUiService.apk` before zipping.
+- Magisk alone cannot finish DeX: SystemUI smali patch must happen at ROM level (port b5q dex patches to b2q).
